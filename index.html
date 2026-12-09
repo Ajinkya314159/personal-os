@@ -68,7 +68,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 </head>
 <body>
 <div class="app">
-aside>
+<aside>
   <div class="brand">Personal OS<small>ON THIS DEVICE</small></div>
   <div class="sub">Command center</div>
   <nav id="nav"></nav>
@@ -99,7 +99,7 @@ const today=()=>iso(new Date());
 const parse=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(v,n)=>{const d=parse(v);d.setDate(d.getDate()+n);return iso(d)};
 const pretty=v=>parse(v).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
 const empty=()=>({
   goals:[],milestones:[],weeks:[],actions:[],habits:[],logs:[],
   subjects:[],study:[],metrics:[],txs:[],workouts:[],journal:[],

@@ -3,157 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10130f">
+<meta name="description" content="Private command center. Data stays on this device.">
 <title>Personal OS</title>
 <style>
-:root{--bg:#f3f1ea;--surface:#fffcf7;--ink:#1c1e18;--muted:#6a6d63;--line:#e2ddd0;--accent:#1d6b54;--afg:#f3faf6;--bad:#9d3b3b;--warn:#9a6708}
-[data-theme=dark]{--bg:#10130f;--surface:#191d17;--ink:#eceae2;--muted:#a3a79c;--line:#2c322a;--accent:#7dbaa3;--afg:#102019;--bad:#e08a8a;--warn:#e2b15a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{
+  --bg:#f3f1ea;--surface:#fffcf7;--ink:#1c1e18;--muted:#6a6d63;--line:#e2ddd0;
+  --accent:#1d6b54;--afg:#f3faf6;--bad:#9d3b3b;--warn:#9a6708;--chip:#e8f3ee;
+}
+[data-theme=dark]{
+  --bg:#0e110d;--surface:#161b14;--ink:#eceae2;--muted:#9aa094;--line:#2a3028;
+  --accent:#7dbaa3;--afg:#0f1a14;--bad:#e08a8a;--warn:#e2b15a;--chip:#1a2820;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
 .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-aside{background:var(--surface);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh}
-.brand{font-weight:700;letter-spacing:-.3px;padding:4px 10px 18px}.brand small{display:block;color:var(--accent);font-size:11px;letter-spacing:1.4px}
-nav{display:grid;gap:4px}nav button{text-align:left;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font-weight:700;letter-spacing:-.3px;padding:4px 10px 6px}
+.brand small{display:block;color:var(--accent);font-size:10px;letter-spacing:1.4px;font-weight:600;margin-top:2px}
+.sub{color:var(--muted);font-size:12px;padding:0 10px 18px}
+nav{display:grid;gap:3px;flex:1}
+nav button{text-align:left;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:8px}
 nav button.on{background:var(--bg);color:var(--ink)}
-main{padding:28px 22px 90px;max-width:980px}
+.foot{padding:12px 10px 4px;font-size:11px;color:var(--muted);line-height:1.35}
+main{padding:28px 22px 100px;max-width:980px}
 h1{margin:4px 0 16px;font-size:28px;letter-spacing:-.6px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{width:100%;min-height:90px;resize:vertical}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px}
 .btn.p{background:var(--accent);color:var(--afg);border-color:var(--accent)}
 .btn.d{color:var(--bad)}
+.btn.ghost{background:transparent}
 .muted{color:var(--muted);font-size:13px}
 .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent)}
 .item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;width:max-content}
-.heat i{width:12px;height:12px;border-radius:2px;background:var(--line)}
+.item:last-child{border-bottom:0}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;width:max-content;max-width:100%;overflow:auto}
+.heat i{width:11px;height:11px;border-radius:2px;background:var(--line)}
 .heat i.on{background:var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal button{min-height:44px;border:1px solid transparent;background:var(--bg);border-radius:8px}
+.cal button{min-height:44px;border:1px solid transparent;background:var(--bg);border-radius:8px;color:var(--ink)}
 .cal button.sel{border-color:var(--accent)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;color:var(--muted)}
+.tabs button.on{background:var(--accent);color:var(--afg);border-color:var(--accent)}
+.timer{text-align:center;padding:28px 12px}
+.timer .clock{font-size:64px;font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
 .mobile{display:none}
-@media(max-width:760px){.app{display:block}aside{display:none}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line)}
-.mobile button{flex:1;border:0;background:none;padding:10px 4px;color:var(--muted);font-size:12px}.mobile button.on{color:var(--accent)}.stats{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .app{display:block}aside{display:none}
+  .mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);z-index:20}
+  .mobile button{flex:1;border:0;background:none;padding:10px 2px;color:var(--muted);font-size:11px}
+  .mobile button.on{color:var(--accent)}
+  .stats{grid-template-columns:1fr 1fr}
+  .timer .clock{font-size:48px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside>
+aside>
   <div class="brand">Personal OS<small>ON THIS DEVICE</small></div>
+  <div class="sub">Command center</div>
   <nav id="nav"></nav>
+  <div class="foot">Records stay in this browser.<br>Nothing is uploaded.</div>
 </aside>
 <main>
-  <div class="row" style="justify-content:space-between"><div><div class="muted" id="date"></div><h1 id="title">Today</h1></div>
-  <button class="btn" id="theme">Theme</button></div>
+  <div class="row" style="justify-content:space-between">
+    <div><div class="muted" id="date"></div><h1 id="title">Today</h1></div>
+    <button class="btn" id="theme">Theme</button>
+  </div>
   <div id="view"></div>
 </main>
 </div>
 <nav class="mobile" id="mob"></nav>
 <script>
 const KEY='personal-os-v2';
-const pages=[['today','Today'],['goals','Goals'],['habits','Habits'],['study','Study'],['calendar','Calendar'],['insights','Insights'],['data','Data']];
-let page='today';
+const pages=[
+  ['today','Today'],['goals','Goals'],['habits','Habits'],['study','Study'],
+  ['calendar','Calendar'],['insights','Insights'],['log','Log'],['data','Data']
+];
+let page='today', logTab='focus';
+let timer={left:25*60, running:false, mode:25, label:''};
+let tick=null;
 const $=s=>document.querySelector(s);
-const uid=()=>Math.random().toString(36).slice(2,8);
+const uid=()=>Math.random().toString(36).slice(2,9);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>iso(new Date());
 const parse=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(v,n)=>{const d=parse(v);d.setDate(d.getDate()+n);return iso(d)};
 const pretty=v=>parse(v).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-const esc=s=>String(s??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
-const empty=()=>({goals:[],milestones:[],weeks:[],actions:[],habits:[],logs:[],subjects:[],study:[],metrics:[],txs:[],xp:0,badges:[],theme:'light'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty=()=>({
+  goals:[],milestones:[],weeks:[],actions:[],habits:[],logs:[],
+  subjects:[],study:[],metrics:[],txs:[],workouts:[],journal:[],
+  xp:0,badges:[],theme:'dark'
+});
 function load(){try{return Object.assign(empty(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return empty()}}
 let db=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function level(){return Math.floor(db.xp/100)+1}
-function streak(id){const set=new Set(db.logs.filter(l=>l.habitId===id).map(l=>l.date));let c=set.has(today())?today():add(today(),-1);if(!set.has(c))return 0;let n=0;while(set.has(c)){n++;c=add(c,-1)}return n}
+function streak(id){
+  const set=new Set(db.logs.filter(l=>l.habitId===id).map(l=>l.date));
+  let c=set.has(today())?today():add(today(),-1);
+  if(!set.has(c))return 0;
+  let n=0;while(set.has(c)){n++;c=add(c,-1)}return n;
+}
 function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+
 $('#theme').onclick=()=>{db.theme=db.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=db.theme;save()};
+
 function nav(){
   const html=pages.map(([id,l])=>`<button data-p="${id}" class="${page===id?'on':''}">${l}</button>`).join('');
   $('#nav').innerHTML=html;$('#mob').innerHTML=html;
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{page=b.dataset.p;render()});
 }
+
 function render(){
-  document.documentElement.dataset.theme=db.theme||'light';
+  document.documentElement.dataset.theme=db.theme||'dark';
   $('#date').textContent=pretty(today());
   $('#title').textContent=pages.find(p=>p[0]===page)[1];
   nav();
-  const v={today:viewToday,goals:viewGoals,habits:viewHabits,study:viewStudy,calendar:viewCal,insights:viewIns,data:viewData}[page];
+  const v={today:viewToday,goals:viewGoals,habits:viewHabits,study:viewStudy,calendar:viewCal,insights:viewIns,log:viewLog,data:viewData}[page];
   $('#view').innerHTML=v();
   wire();
 }
+
 function viewToday(){
   const acts=db.actions.filter(a=>a.date===today());
   const emptyState=!db.goals.length&&!db.habits.length?`<div class="card"><b>This device is empty.</b><p class="muted">Add a goal, or load a practice week. It stays in this browser.</p><button class="btn p" data-act="sample">Load practice week</button></div>`:'';
-  return `${emptyState}<div class="card"><div class="muted">LV ${level()}</div><div style="font-size:28px;font-weight:700">${db.xp} XP</div><div class="bar"><span style="width:${db.xp%100}%"></span></div></div>
-  <div class="card"><b>Daily actions</b>${acts.map(a=>`<label class="item"><input type="checkbox" data-act="toggleA" data-id="${a.id}" ${a.done?'checked':''}>${esc(a.title)}</label>`).join('')||'<p class="muted">Nothing today.</p>'}
-  <form class="row" data-form="action"><input name="title" placeholder="Add a daily action" required><button class="btn p">Add</button></form></div>
-  <div class="card"><b>Habits</b>${db.habits.map(h=>`<div class="item"><span>${esc(h.name)}<div class="muted">${streak(h.id)} day streak</div></span><button class="btn" data-act="habit" data-id="${h.id}">Check in</button></div>`).join('')||'<p class="muted">No habits yet.</p>'}</div>`;
+  return `${emptyState}
+  <div class="card"><div class="row" style="justify-content:space-between"><div><span class="chip">LV ${level()}</span></div><div class="muted">${db.xp} XP</div></div>
+  <div class="bar" style="margin-top:10px"><span style="width:${db.xp%100}%"></span></div></div>
+  <div class="card"><b>Daily actions</b>
+  ${acts.map(a=>`<label class="item"><input type="checkbox" data-act="toggleA" data-id="${a.id}" ${a.done?'checked':''}>${esc(a.title)}</label>`).join('')||'<p class="muted">Nothing today.</p>'}
+  <form class="row" data-form="action"><input name="title" placeholder="Add a daily action" required style="flex:1"><button class="btn p">Add</button></form></div>
+  <div class="card"><b>Habits</b>
+  ${db.habits.map(h=>`<div class="item"><span>${esc(h.name)}<div class="muted">${streak(h.id)} day streak</div></span><button class="btn" data-act="habit" data-id="${h.id}">Check in</button></div>`).join('')||'<p class="muted">No habits yet.</p>'}
+  </div>`;
 }
+
 function viewGoals(){
-  return `<div class="card"><form class="row" data-form="goal"><input name="title" placeholder="Yearly goal" required><input name="why" placeholder="Why"><button class="btn p">Add</button></form></div>
-  ${db.goals.map(g=>{const ms=db.milestones.filter(m=>m.goalId===g.id);const pct=ms.length?Math.round(ms.filter(m=>m.done).length/ms.length*100):0;
-    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(g.title)}</b><button class="btn d" data-act="delG" data-id="${g.id}">Remove</button></div><p class="muted">${esc(g.why||'')}</p><div class="bar"><span style="width:${pct}%"></span></div>
-    <form class="row" data-form="mile" data-id="${g.id}"><input name="title" placeholder="Monthly milestone" required><button class="btn">Add month</button></form>
-    ${ms.map(m=>`<label class="item"><input type="checkbox" data-act="mile" data-id="${m.id}" ${m.done?'checked':''}>${esc(m.title)}<form class="row" data-form="week" data-id="${m.id}" onclick="event.stopPropagation()"><input name="title" placeholder="Weekly target"><button class="btn">Add week</button></form></label>`).join('')}
-    ${db.weeks.filter(w=>ms.some(m=>m.id===w.milestoneId)).map(w=>`<div class="item"><span>Week · ${esc(w.title)}</span><form class="row" data-form="day" data-id="${w.id}"><input name="title" placeholder="Daily action"><button class="btn">Add day</button></form></div>`).join('')}
-    </div>`}).join('')||'<p class="muted">No yearly goals yet.</p>'}`;
+  return `<div class="card"><form class="row" data-form="goal"><input name="title" placeholder="Yearly goal" required style="flex:1"><input name="why" placeholder="Why"><button class="btn p">Add</button></form></div>
+  ${db.goals.map(g=>{
+    const ms=db.milestones.filter(m=>m.goalId===g.id);
+    const pct=ms.length?Math.round(ms.filter(m=>m.done).length/ms.length*100):0;
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between"><b>${esc(g.title)}</b><button class="btn d" data-act="delG" data-id="${g.id}">Remove</button></div>
+      <p class="muted">${esc(g.why||'')}</p>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+      <form class="row" data-form="mile" data-id="${g.id}" style="margin-top:10px"><input name="title" placeholder="Monthly milestone" required style="flex:1"><button class="btn">Add month</button></form>
+      ${ms.map(m=>{
+        const weeks=db.weeks.filter(w=>w.milestoneId===m.id);
+        return `<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
+          <label class="item"><input type="checkbox" data-act="mile" data-id="${m.id}" ${m.done?'checked':''}><b>${esc(m.title)}</b></label>
+          <form class="row" data-form="week" data-id="${m.id}"><input name="title" placeholder="Weekly target" style="flex:1"><button class="btn">Add week</button></form>
+          ${weeks.map(w=>`<div class="item"><span class="muted">Week · ${esc(w.title)}</span>
+            <form class="row" data-form="day" data-id="${w.id}"><input name="title" placeholder="Daily action"><button class="btn">Add day</button></form>
+          </div>`).join('')}
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('')||'<p class="muted">No yearly goals yet.</p>'}`;
 }
+
 function viewHabits(){
   const days=[];for(let i=111;i>=0;i--)days.push(add(today(),-i));
-  return `<div class="card"><form class="row" data-form="habit"><input name="name" placeholder="Habit" required><button class="btn p">Add habit</button></form></div>
-  ${db.habits.map(h=>{const set=new Set(db.logs.filter(l=>l.habitId===h.id).map(l=>l.date));
-    return `<div class="card"><b>${esc(h.name)}</b><div class="stats"><div><b>${streak(h.id)}</b><div class="muted">streak</div></div></div>
-    <div class="heat">${days.map(d=>`<i class="${set.has(d)?'on':''}" title="${d}"></i>`).join('')}</div>
-    <button class="btn d" data-act="delH" data-id="${h.id}">Remove</button></div>`}).join('')}`;
+  return `<div class="card"><form class="row" data-form="habit"><input name="name" placeholder="Habit" required style="flex:1"><button class="btn p">Add habit</button></form></div>
+  ${db.habits.map(h=>{
+    const set=new Set(db.logs.filter(l=>l.habitId===h.id).map(l=>l.date));
+    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(h.name)}</b><button class="btn d" data-act="delH" data-id="${h.id}">Remove</button></div>
+    <div class="stats" style="margin:10px 0"><div><b>${streak(h.id)}</b><div class="muted">streak</div></div>
+    <div><b>${[...set].length}</b><div class="muted">total days</div></div></div>
+    <div class="heat">${days.map(d=>`<i class="${set.has(d)?'on':''}" title="${d}"></i>`).join('')}</div></div>`;
+  }).join('')||'<p class="muted">No habits yet.</p>'}`;
 }
+
 function viewStudy(){
-  return `<div class="card"><form class="row" data-form="subject"><input name="name" placeholder="Subject" required><button class="btn p">Add</button></form></div>
-  ${db.subjects.map(s=>{const done=s.units.filter(u=>u.done).length;const pct=s.units.length?Math.round(done/s.units.length*100):0;
+  return `<div class="card"><form class="row" data-form="subject"><input name="name" placeholder="Subject" required style="flex:1"><button class="btn p">Add</button></form></div>
+  ${db.subjects.map(s=>{
+    const done=s.units.filter(u=>u.done).length;
+    const pct=s.units.length?Math.round(done/s.units.length*100):0;
     return `<div class="card"><b>${esc(s.name)}</b><div class="muted">Syllabus ${pct}%</div><div class="bar"><span style="width:${pct}%"></span></div>
-    ${s.units.map(u=>`<label class="item"><input type="checkbox" data-act="unit" data-sid="${s.id}" data-id="${u.id}" ${u.done?'checked':''}>${esc(u.title)}<span class="muted">${u.lastRevised?'rev '+u.lastRevised:''}</span><button class="btn" data-act="rev" data-sid="${s.id}" data-id="${u.id}">Revised</button></label>`).join('')}
-    <form class="row" data-form="unit" data-id="${s.id}"><input name="title" placeholder="Syllabus unit" required><button class="btn">Add unit</button></form>
-    <form class="row" data-form="study" data-id="${s.id}"><input name="minutes" type="number" value="50" min="5"><select name="kind"><option>study</option><option>revision</option></select><button class="btn p">Log</button></form>
-    </div>`}).join('')}`;
+    ${s.units.map(u=>`<label class="item"><input type="checkbox" data-act="unit" data-sid="${s.id}" data-id="${u.id}" ${u.done?'checked':''}>${esc(u.title)}
+      <span class="muted">${u.lastRevised?'rev '+u.lastRevised:''}</span>
+      <button class="btn" data-act="rev" data-sid="${s.id}" data-id="${u.id}">Revised</button></label>`).join('')}
+    <form class="row" data-form="unit" data-id="${s.id}"><input name="title" placeholder="Syllabus unit" required style="flex:1"><button class="btn">Add unit</button></form>
+    <form class="row" data-form="study" data-id="${s.id}"><input name="minutes" type="number" value="50" min="5" style="width:90px"><select name="kind"><option>study</option><option>revision</option></select><button class="btn p">Log session</button></form>
+    </div>`;
+  }).join('')||'<p class="muted">Add a subject to track syllabus and hours.</p>'}`;
 }
+
 function viewCal(){
   const now=new Date();const y=now.getFullYear(),m=now.getMonth();
   const first=new Date(y,m,1);const pad=(first.getDay()+6)%7;const n=new Date(y,m+1,0).getDate();
   let cells='';for(let i=0;i<pad;i++)cells+='<div></div>';
-  for(let d=1;d<=n;d++){const id=iso(new Date(y,m,d));const hit=db.actions.some(a=>a.date===id&&a.done)||db.logs.some(l=>l.date===id);cells+=`<button class="${id===today()?'sel':''}">${d}${hit?' •':''}</button>`}
-  return `<div class="card"><b>${now.toLocaleString(undefined,{month:'long'})} ${y}</b><div class="cal" style="margin-top:10px">${cells}</div><p class="muted">Dots mark a completed action or habit check-in.</p></div>`;
+  for(let d=1;d<=n;d++){
+    const id=iso(new Date(y,m,d));
+    const hit=db.actions.some(a=>a.date===id&&a.done)||db.logs.some(l=>l.date===id)||db.study.some(s=>s.date===id);
+    cells+=`<button class="${id===today()?'sel':''}">${d}${hit?' ·':''}</button>`;
+  }
+  return `<div class="card"><b>${now.toLocaleString(undefined,{month:'long'})} ${y}</b>
+  <div class="cal" style="margin-top:10px">${cells}</div>
+  <p class="muted">Dots mark a completed action, habit, or study session.</p></div>`;
 }
+
 function viewIns(){
   const net=db.txs.reduce((a,t)=>a+(t.type==='income'?t.amount:-t.amount),0);
   const by={};db.study.forEach(s=>{const n=db.subjects.find(x=>x.id===s.subjectId)?.name||'Study';by[n]=(by[n]||0)+s.minutes});
   const max=Math.max(1,...Object.values(by));
-  return `<div class="card"><b>Net logged</b><div style="font-size:28px">${inr(net)}</div></div>
-  <div class="card"><b>Study hours</b>${Object.entries(by).map(([n,min])=>`<div>${esc(n)} <span class="muted">${(min/60).toFixed(1)} h</span><div class="bar"><span style="width:${min/max*100}%"></span></div></div>`).join('')||'<p class="muted">Log a session first.</p>'}</div>
-  <div class="card"><b>Weight</b><p class="muted">${db.metrics.filter(m=>m.weight).map(m=>m.date.slice(5)+' '+m.weight+'kg').join(' · ')||'No weights yet.'}</p>
-  <form class="row" data-form="weight"><input name="weight" placeholder="kg" inputmode="decimal"><button class="btn">Save</button></form>
-  <form class="row" data-form="tx"><select name="type"><option>expense</option><option>income</option></select><input name="amount" placeholder="₹" inputmode="decimal"><input name="category" value="Food"><button class="btn p">Add money</button></form></div>`;
+  const weights=db.metrics.filter(m=>m.weight);
+  return `<div class="card"><b>Net logged</b><div style="font-size:28px;font-weight:700">${inr(net)}</div></div>
+  <div class="card"><b>Study hours</b>
+  ${Object.entries(by).map(([n,min])=>`<div style="margin-top:8px">${esc(n)} <span class="muted">${(min/60).toFixed(1)} h</span><div class="bar"><span style="width:${min/max*100}%"></span></div></div>`).join('')||'<p class="muted">Log a session first.</p>'}
+  </div>
+  <div class="card"><b>Weight</b>
+  <p class="muted">${weights.map(m=>m.date.slice(5)+' · '+m.weight+' kg').join('  ·  ')||'No weights yet.'}</p>
+  </div>
+  <div class="card"><b>XP</b><div style="font-size:28px;font-weight:700">${db.xp}</div><div class="muted">Level ${level()}</div></div>`;
 }
+
+function viewLog(){
+  const tabs=[['focus','Focus'],['fitness','Fitness'],['money','Money'],['journal','Journal']];
+  const tabBar=`<div class="tabs">${tabs.map(([id,l])=>`<button data-tab="${id}" class="${logTab===id?'on':''}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(logTab==='focus'){
+    body=`<div class="card timer">
+      <div class="muted" style="margin-bottom:8px">Training, money, notes</div>
+      <div class="clock" id="clock">${fmt(timer.left)}</div>
+      <div class="row" style="justify-content:center;margin:16px 0">
+        <button class="btn ${timer.mode===25?'p':''}" data-act="setT" data-m="25">25 min</button>
+        <button class="btn ${timer.mode===50?'p':''}" data-act="setT" data-m="50">50 min</button>
+        <button class="btn ${timer.mode===5?'p':''}" data-act="setT" data-m="5">5 min</button>
+      </div>
+      <div class="row" style="justify-content:center">
+        <button class="btn p" data-act="togT">${timer.running?'Pause':'Start'}</button>
+        <button class="btn" data-act="resetT">Reset</button>
+      </div>
+      <form class="row" data-form="focusNote" style="margin-top:18px;justify-content:center">
+        <input name="note" placeholder="What are you working on?" style="flex:1;max-width:360px" value="${esc(timer.label)}">
+      </form>
+    </div>`;
+  } else if(logTab==='fitness'){
+    body=`<div class="card">
+      <form class="row" data-form="workout"><input name="title" placeholder="Workout (e.g. legs + core)" required style="flex:1"><input name="minutes" type="number" placeholder="min" style="width:80px"><button class="btn p">Log</button></form>
+      <form class="row" data-form="weight" style="margin-top:8px"><input name="weight" placeholder="Weight kg" inputmode="decimal" style="width:120px"><button class="btn">Save weight</button></form>
+    </div>
+    <div class="card"><b>Recent</b>
+    ${db.workouts.slice().reverse().slice(0,12).map(w=>`<div class="item"><span>${esc(w.title)}</span><span class="muted">${w.date}${w.minutes?' · '+w.minutes+'m':''}</span></div>`).join('')||'<p class="muted">No workouts yet.</p>'}
+    </div>`;
+  } else if(logTab==='money'){
+    const net=db.txs.reduce((a,t)=>a+(t.type==='income'?t.amount:-t.amount),0);
+    body=`<div class="card"><b>Net</b><div style="font-size:28px;font-weight:700">${inr(net)}</div>
+      <form class="row" data-form="tx" style="margin-top:12px">
+        <select name="type"><option>expense</option><option>income</option></select>
+        <input name="amount" placeholder="₹" inputmode="decimal" required style="width:100px">
+        <input name="category" value="Food" style="flex:1">
+        <button class="btn p">Add money</button>
+      </form>
+    </div>
+    <div class="card"><b>Recent</b>
+    ${db.txs.slice().reverse().slice(0,15).map(t=>`<div class="item"><span>${t.type==='income'?'+':'-'} ${inr(t.amount)} · ${esc(t.category)}</span><span class="muted">${t.date}</span></div>`).join('')||'<p class="muted">No transactions yet.</p>'}
+    </div>`;
+  } else {
+    body=`<div class="card">
+      <form data-form="journal"><textarea name="body" placeholder="Quick journal note…" required></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn p">Save note</button></div></form>
+    </div>
+    <div class="card"><b>Recent</b>
+    ${db.journal.slice().reverse().slice(0,12).map(j=>`<div class="item" style="align-items:flex-start"><div><div class="muted">${j.date}</div>${esc(j.body)}</div></div>`).join('')||'<p class="muted">No notes yet.</p>'}
+    </div>`;
+  }
+  return tabBar+body;
+}
+
 function viewData(){
-  return `<div class="card"><b>Stored in this browser only</b><p class="muted">Nothing is uploaded. Export a backup before you clear site data.</p>
-  <div class="row"><button class="btn p" data-act="export">Export backup</button><button class="btn" data-act="sample">Load practice week</button><button class="btn d" data-act="clear">Delete local data</button></div>
-  <label class="btn">Import backup<input id="imp" type="file" accept="application/json" hidden></label></div>`;
+  return `<div class="card"><b>Stored in this browser only</b>
+  <p class="muted">Nothing is uploaded. Export a backup before you clear site data or switch devices.</p>
+  <div class="row">
+    <button class="btn p" data-act="export">Export backup</button>
+    <button class="btn" data-act="sample">Load practice week</button>
+    <button class="btn d" data-act="clear">Delete local data</button>
+  </div>
+  <label class="btn" style="margin-top:10px;display:inline-block">Import backup<input id="imp" type="file" accept="application/json" hidden></label>
+  </div>`;
 }
+
 function wire(){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{logTab=b.dataset.tab;render()});
   document.querySelectorAll('[data-form]').forEach(f=>f.onsubmit=e=>{
     e.preventDefault();const fd=new FormData(f);const kind=f.dataset.form;const id=f.dataset.id;
-    if(kind==='action')db.actions.push({id:uid(),title:fd.get('title'),date:today(),done:false,weeklyId:null});
-    if(kind==='goal')db.goals.push({id:uid(),title:fd.get('title'),why:fd.get('why'),year:new Date().getFullYear()});
-    if(kind==='mile')db.milestones.push({id:uid(),goalId:id,title:fd.get('title'),done:false});
-    if(kind==='week'&&fd.get('title'))db.weeks.push({id:uid(),milestoneId:id,title:fd.get('title')});
-    if(kind==='day'&&fd.get('title')){db.actions.push({id:uid(),title:fd.get('title'),date:today(),done:false,weeklyId:id});db.xp+=0}
-    if(kind==='habit')db.habits.push({id:uid(),name:fd.get('name')});
-    if(kind==='subject')db.subjects.push({id:uid(),name:fd.get('name'),units:[]});
+    if(kind==='action'){db.actions.push({id:uid(),title:fd.get('title'),date:today(),done:false,weeklyId:null})}
+    if(kind==='goal'){db.goals.push({id:uid(),title:fd.get('title'),why:fd.get('why'),year:new Date().getFullYear()})}
+    if(kind==='mile'){db.milestones.push({id:uid(),goalId:id,title:fd.get('title'),done:false})}
+    if(kind==='week'&&fd.get('title')){db.weeks.push({id:uid(),milestoneId:id,title:fd.get('title')})}
+    if(kind==='day'&&fd.get('title')){db.actions.push({id:uid(),title:fd.get('title'),date:today(),done:false,weeklyId:id})}
+    if(kind==='habit'){db.habits.push({id:uid(),name:fd.get('name')})}
+    if(kind==='subject'){db.subjects.push({id:uid(),name:fd.get('name'),units:[]})}
     if(kind==='unit'){const s=db.subjects.find(x=>x.id===id);s.units.push({id:uid(),title:fd.get('title'),done:false,lastRevised:null})}
     if(kind==='study'){db.study.push({id:uid(),subjectId:id,date:today(),minutes:Number(fd.get('minutes'))||0,kind:fd.get('kind')});db.xp+=Math.round((Number(fd.get('minutes'))||0)/5)}
-    if(kind==='weight'&&Number(fd.get('weight')))db.metrics.push({date:today(),weight:Number(fd.get('weight'))});
-    if(kind==='tx'&&Number(fd.get('amount'))){db.txs.push({date:today(),type:fd.get('type'),amount:Number(fd.get('amount')),category:fd.get('category')});db.xp+=5}
+    if(kind==='weight'&&Number(fd.get('weight'))){db.metrics.push({date:today(),weight:Number(fd.get('weight'))})}
+    if(kind==='tx'&&Number(fd.get('amount'))){db.txs.push({date:today(),type:fd.get('type'),amount:Number(fd.get('amount')),category:fd.get('category')||'Other'});db.xp+=5}
+    if(kind==='workout'&&fd.get('title')){db.workouts.push({id:uid(),title:fd.get('title'),minutes:Number(fd.get('minutes'))||0,date:today()});db.xp+=20}
+    if(kind==='journal'&&fd.get('body')){db.journal.push({id:uid(),body:fd.get('body'),date:today()});db.xp+=10}
+    if(kind==='focusNote'){timer.label=String(fd.get('note')||'')}
     save();
   });
   document.querySelectorAll('[data-act]').forEach(el=>{
@@ -161,24 +321,36 @@ function wire(){
       const a=el.dataset.act,id=el.dataset.id;
       if(a==='toggleA'){const x=db.actions.find(i=>i.id===id);x.done=!x.done;db.xp=Math.max(0,db.xp+(x.done?12:-12))}
       if(a==='habit'){const on=db.logs.find(l=>l.habitId===id&&l.date===today());db.logs=on?db.logs.filter(l=>!(l.habitId===id&&l.date===today())):[...db.logs,{habitId:id,date:today()}];db.xp=Math.max(0,db.xp+(on?-8:8))}
-      if(a==='delG'){db.goals=db.goals.filter(g=>g.id!==id)}
+      if(a==='delG'){db.goals=db.goals.filter(g=>g.id!==id);db.milestones=db.milestones.filter(m=>m.goalId!==id)}
       if(a==='mile'){const m=db.milestones.find(x=>x.id===id);m.done=!m.done;db.xp=Math.max(0,db.xp+(m.done?30:-30))}
       if(a==='delH'){db.habits=db.habits.filter(h=>h.id!==id);db.logs=db.logs.filter(l=>l.habitId!==id)}
       if(a==='unit'){const u=db.subjects.find(s=>s.id===el.dataset.sid).units.find(u=>u.id===id);u.done=!u.done;db.xp=Math.max(0,db.xp+(u.done?15:-15))}
       if(a==='rev'){db.subjects.find(s=>s.id===el.dataset.sid).units.find(u=>u.id===id).lastRevised=today();db.xp+=6}
       if(a==='sample')sample();
-      if(a==='clear'&&confirm('Delete all Personal OS data on this device?'))db=empty();
+      if(a==='clear'&&confirm('Delete all Personal OS data on this device?')){db=empty();db.theme=document.documentElement.dataset.theme||'dark'}
       if(a==='export'){const blob=new Blob([JSON.stringify({app:'Personal OS',version:2,data:db},null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='personal-os-backup.json';link.click()}
+      if(a==='setT'){timer.mode=Number(el.dataset.m);timer.left=timer.mode*60;timer.running=false;if(tick){clearInterval(tick);tick=null}}
+      if(a==='togT'){
+        if(timer.running){timer.running=false;if(tick){clearInterval(tick);tick=null}}
+        else{timer.running=true;if(tick)clearInterval(tick);tick=setInterval(()=>{
+          if(timer.left<=0){timer.running=false;clearInterval(tick);tick=null;db.xp+=timer.mode>=25?12:4;save();return}
+          timer.left--;const c=$('#clock');if(c)c.textContent=fmt(timer.left);
+        },1000)}
+      }
+      if(a==='resetT'){timer.running=false;timer.left=timer.mode*60;if(tick){clearInterval(tick);tick=null}}
       save();
     };
     if(el.type==='checkbox')el.onchange=go;else el.onclick=e=>{if(el.tagName==='BUTTON'){e.preventDefault();go()}};
   });
   const imp=$('#imp');if(imp)imp.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.data&&confirm('Replace data on this device?')){db=Object.assign(empty(),o.data);save()}}catch(err){alert('Could not read that file.')}};
 }
+
 function sample(){
   const t=today(),h=uid(),s=uid();
   db.goals=[{id:uid(),title:'Finish the core syllabus',why:'Prepared, not panicked.',year:new Date().getFullYear()}];
-  db.milestones=[{id:uid(),goalId:db.goals[0].id,title:'Close this month\'s block',done:false}];
+  const mid=uid();
+  db.milestones=[{id:mid,goalId:db.goals[0].id,title:"Close this month's block",done:false}];
+  db.weeks=[{id:uid(),milestoneId:mid,title:'Problem sets + notes'}];
   db.habits=[{id:h,name:'Deep work block'}];
   db.logs=[];for(let i=0;i<8;i++)if(i!==3)db.logs.push({habitId:h,date:add(t,-i)});
   db.actions=[];for(let i=0;i<6;i++)db.actions.push({id:uid(),title:i%2?'Review notes':'Problem set',date:add(t,-i),done:i!==1});
@@ -186,8 +358,12 @@ function sample(){
   db.study=[{id:uid(),subjectId:s,date:t,minutes:50,kind:'study'}];
   db.txs=[{date:add(t,-2),type:'expense',amount:420,category:'Food'},{date:add(t,-10),type:'income',amount:8000,category:'Income'}];
   db.metrics=[{date:add(t,-7),weight:72.4},{date:t,weight:72.1}];
+  db.workouts=[{id:uid(),title:'Mobility + stretch',minutes:20,date:add(t,-1)}];
+  db.journal=[{id:uid(),body:'Practice week loaded. Keep data local.',date:t}];
   db.xp=180;
 }
+
+document.documentElement.dataset.theme=db.theme||'dark';
 render();
 </script>
 </body>
